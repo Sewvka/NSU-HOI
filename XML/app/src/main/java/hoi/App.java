@@ -4,15 +4,15 @@ import java.util.Map;
 
 public class App {
     public static void main(String[] args) {
-        String inputPath = "Sources/people.xml";
+        String inputPath = "XML/Sources/people.xml";
         java.io.File file = new java.io.File(inputPath);
         if (!file.exists()) {
-            inputPath = "Sources/people_smal.xml";
+            inputPath = "XML/Sources/people_smal.xml";
         }
         if (args.length > 0) {
             inputPath = args[0];
         }
-        String outputPath = "output.xml";
+        String outputPath = "XML/output.xml";
 
         System.out.println("Starting HOI XML Processor (Refined Merge)...");
         long startTime = System.currentTimeMillis();

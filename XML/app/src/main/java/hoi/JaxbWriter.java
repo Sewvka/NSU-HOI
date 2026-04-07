@@ -27,7 +27,7 @@ public class JaxbWriter {
 
         // Set Schema for validation
         SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        Schema schema = sf.newSchema(new File("app/src/main/resources/people.xsd"));
+        Schema schema = sf.newSchema(new File("XML/app/src/main/resources/people.xsd"));
         marshaller.setSchema(schema);
 
         try (FileOutputStream fos = new FileOutputStream(filePath)) {

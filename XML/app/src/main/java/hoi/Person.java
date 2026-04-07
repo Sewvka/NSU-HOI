@@ -77,9 +77,9 @@ public class Person {
     @XmlAccessorType(XmlAccessType.FIELD)
     public static class ValueWrapper {
         @XmlAttribute(name = "value")
-        private String value;
+        private int value;
         public ValueWrapper() {}
-        public ValueWrapper(String v) { this.value = v; }
+        public ValueWrapper(int v) { this.value = v; }
     }
 
     @XmlAccessorType(XmlAccessType.FIELD)
@@ -149,8 +149,8 @@ public class Person {
         this.fullName = ((firstName != null ? firstName : "") + " " + (lastName != null ? lastName : "")).trim();
         if (this.fullName.isEmpty()) this.fullName = null;
 
-        this.childrenNumber = new ValueWrapper(String.valueOf(children.size()));
-        this.siblingsNumber = new ValueWrapper(String.valueOf(siblings.size()));
+        this.childrenNumber = new ValueWrapper(children.size());
+        this.siblingsNumber = new ValueWrapper(siblings.size());
 
         this.relations.clear();
         

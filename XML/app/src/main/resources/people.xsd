@@ -12,12 +12,15 @@
 
     <xs:complexType name="PersonType">
         <xs:sequence>
-            <xs:element name="id" minOccurs="0">
-                <xs:complexType>
-                    <xs:attribute name="value" type="xs:string" use="required"/>
-                </xs:complexType>
+            <xs:element name="gender" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="MALE"/>
+                        <xs:enumeration value="FEMALE"/>
+                        <xs:enumeration value="UNKNOWN"/>
+                    </xs:restriction>
+                </xs:simpleType>
             </xs:element>
-            <xs:element name="gender" type="xs:string" minOccurs="0"/>
             <xs:element name="children-number" minOccurs="0">
                 <xs:complexType>
                     <xs:attribute name="value" type="xs:int" use="required"/>
@@ -48,12 +51,18 @@
                 <xs:element name="sister" type="RelationType"/>
             </xs:choice>
         </xs:sequence>
-        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="id" type="IdType" use="required"/>
         <xs:attribute name="name" type="xs:string"/>
     </xs:complexType>
 
     <xs:complexType name="RelationType">
         <xs:attribute name="ref" type="xs:IDREF" use="required"/>
     </xs:complexType>
+
+    <xs:simpleType name="IdType">
+        <xs:restriction base="xs:ID">
+            <xs:pattern value="P\d+"/>
+        </xs:restriction>
+    </xs:simpleType>
 
 </xs:schema>
