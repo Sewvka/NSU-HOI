@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="people">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="person" type="PersonType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="count" type="xs:int" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="PersonType">
+        <xs:sequence>
+            <xs:element name="id" minOccurs="0">
+                <xs:complexType>
+                    <xs:attribute name="value" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="gender" type="xs:string" minOccurs="0"/>
+            <xs:element name="children-number" minOccurs="0">
+                <xs:complexType>
+                    <xs:attribute name="value" type="xs:int" use="required"/>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="siblings-number" minOccurs="0">
+                <xs:complexType>
+                    <xs:attribute name="value" type="xs:int" use="required"/>
+                </xs:complexType>
+            </xs:element>
+            
+            <!-- Relationships -->
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element name="spouse" type="RelationType"/>
+                <xs:element name="husband" type="RelationType"/>
+                <xs:element name="wife" type="RelationType"/>
+                
+                <xs:element name="parent" type="RelationType"/>
+                <xs:element name="father" type="RelationType"/>
+                <xs:element name="mother" type="RelationType"/>
+                
+                <xs:element name="child" type="RelationType"/>
+                <xs:element name="son" type="RelationType"/>
+                <xs:element name="daughter" type="RelationType"/>
+                
+                <xs:element name="sibling" type="RelationType"/>
+                <xs:element name="brother" type="RelationType"/>
+                <xs:element name="sister" type="RelationType"/>
+            </xs:choice>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="name" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:complexType name="RelationType">
+        <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+    </xs:complexType>
+
+</xs:schema>

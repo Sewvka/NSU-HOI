@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<people count="32742">
+  <person id="P397288">
+    <wife value="P397949"/>
+  </person>
+  <person id="P397018">
+    <mother>Gita Schnetter</mother>
+    <siblings val="P397019"/>
+  </person>
+  <person>
+    <siblings val="P407730"/>
+    <fullname>
+      <first>Lexie</first>
+      <family>Zaic</family>
+    </fullname>
+    <surname value="Zaic"/>
+  </person>
+  <person>
+    <father>Ezra Turay</father>
+    <fullname>
+      <first>Freda</first>
+      <family>Rabassa</family>
+    </fullname>
+    <firstname>Freda </firstname>
+    <gender value="female"/>
+  </person>
+  <person id="P381674">
+    <gender>F</gender>
+    <children-number value="0"/>
+    <parent value="UNKNOWN"/>
+  </person>
+  <person id="P383359">
+    <parent value="UNKNOWN"/>
+    <siblings-number value="2"/>
+    <parent value="UNKNOWN"/>
+  </person>
+  <person id="P390784">
+    <children>
+      <son id="P399429"/>
+    </children>
+  </person>
+  <person id="P390837">
+    <siblings val="P390839"/>
+    <spouce value="Bryanna Saleeby"/>
+    <firstname value="Ben"/>
+    <gender value="male"/>
+  </person>
+  <person id="P391171">
+    <siblings-number value="3"/>
+  </person>
+  <person id="P409000">
+    <siblings val="P408996"/>
+    <parent value="P399516"/>
+  </person>
+  <person name="Ivonne Datta">
+    <firstname value="Ivonne"/>
+    <siblings-number value="0"/>
+    <children>
+      <daughter id="P391131"/>
+    </children>
+  </person>
+  <person id="P398237">
+    <firstname value="Meryl"/>
+    <father>Kathy Debrita</father>
+  </person>
+  <person name="Mitsue Dellarocco">
+    <firstname>Mitsue</firstname>
+    <parent value="UNKNOWN"/>
+    <siblings val="P386420"/>
+    <siblings-number value="2"/>
+  </person>
+  <person>
+    <siblings val="P397418 P397417"/>
+    <fullname>
+      <first>Deb</first>
+      <family>Verduzco</family>
+    </fullname>
+  </person>
+  <person name="Alexis Borchardt">
+    <siblings val="P412266"/>
+    <id value="P412263"/>
+  </person>
+  <person>
+    <husband value="P407551"/>
+    <fullname>
+      <first>Jonna</first>
+      <family>Chockley</family>
+    </fullname>
+  </person>
+  <person id="P397893">
+    <firstname value="Mallie"/>
+    <siblings-number value="3"/>
+    <id value="P397893"/>
+    <children-number value="0"/>
+  </person>
+  <person id="P387226">
+    <father>Karlyn Banet</father>
+  </person>
+  <person name="James  Pharis">
+    <id value="P387247"/>
+    <surname value="Pharis"/>
+    <siblings val="P387248"/>
+    <parent value="P383387"/>
+  </person>
+  <person id="P387862">
+    <parent value="P384952"/>
+    <children>
+      <daughter id="P399233"/>
+    </children>
+    <firstname value="Cassi"/>
+  </person>
+  <person id="P403120">
+    <id value="P403120"/>
+    <parent value="UNKNOWN"/>
+  </person>
+  <person id="P401128">
+    <children-number value="3"/>
+  </person>
+  <person id="P380508">
+    <gender>M</gender>
+    <children-number value="5"/>
+    <firstname value="Corie"/>
+  </person>
+  <person id="P389781">
+    <parent value="P380602"/>
+    <siblings-number value="0"/>
+    <gender value="female"/>
+  </person>
+</people>

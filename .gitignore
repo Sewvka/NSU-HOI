@@ -1,0 +1,45 @@
+# Gradle
+.gradle/
+build/
+app/build/
+app/bin/
+
+# JAXB/Java generated
+# Если вы хотите хранить сгенерированные классы в репозитории, закомментируйте строку ниже
+# XML/app/src/main/java/hoi/ObjectFactory.java
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# Operating System
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Application Specific
+output.xml
+.project
+.classpath
+.settings/
+bin/
