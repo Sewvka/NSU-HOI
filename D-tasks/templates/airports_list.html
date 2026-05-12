@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Airports & Cities - SkyReserve{% endblock %}
+
+{% block content %}
+<h2>Cities & Airports</h2>
+<p>Browse available locations and view their schedules.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+    {% for city, airports in cities_data.items() %}
+    <div class="card" style="margin-bottom: 0;">
+        <h3 style="margin-top: 0; color: var(--primary); border-bottom: 2px solid #eff6ff; padding-bottom: 0.5rem;">{{ city }}</h3>
+        <ul style="list-style: none; padding: 0; margin: 1rem 0 0 0;">
+            {% for airport in airports %}
+            <li style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+                <div>
+                    <strong style="font-size: 0.9rem;">{{ airport.airport_name }}</strong>
+                    <div style="font-size: 0.8rem; color: var(--secondary);">Code: {{ airport.airport_code }}</div>
+                </div>
+                <a href="/airports/{{ airport.airport_code }}/schedule" class="btn" style="font-size: 0.75rem; padding: 4px 10px;">Schedule</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Complete Booking - SkyReserve{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 style="margin:0">Passenger Information</h2>
+        <button type="button" class="btn" onclick="fillRandomPassenger()" style="background: var(--accent);">Random Passenger</button>
+    </div>
+    <form action="/confirm-booking" method="post">
+        {% for fid in flight_ids %}
+            <input type="hidden" name="flight_ids" value="{{ fid }}">
+        {% endfor %}
+        {% for fc in fare_conditions %}
+            <input type="hidden" name="fare_conditions" value="{{ fc }}">
+        {% endfor %}
+
+        <div class="form-group">
+            <label for="passenger_id">Passenger ID (Passport Number)</label>
+            <input type="text" name="passenger_id" id="passenger_id" placeholder="e.g. 1234 567890" required>
+        </div>
+        <div class="form-group">
+            <label for="passenger_name">Passenger Full Name</label>
+            <input type="text" name="passenger_name" id="passenger_name" placeholder="e.g. IVAN IVANOV" required>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <button type="submit" class="btn" style="width: 100%">Confirm and Book Now</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    async function fillRandomPassenger() {
+        const res = await fetch('/api/v1/utils/random-passenger');
+        const data = await res.json();
+        document.getElementById('passenger_id').value = data.id;
+        document.getElementById('passenger_name').value = data.name;
+    }
+</script>
+{% endblock %}

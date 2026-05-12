@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Success - SkyReserve{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center; border-top: 4px solid #10b981;">
+    <div style="font-size: 3rem; color: #10b981; margin-bottom: 1rem;">✓</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Thank you for choosing SkyReserve. Your trip is now booked.</p>
+    
+    <div style="background: #f1f5f9; padding: 1.5rem; border-radius: 0.5rem; margin: 2rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div>
+            <div style="font-size: 0.875rem; color: var(--secondary);">BOOKING REFERENCE</div>
+            <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">{{ booking.book_ref }}</div>
+        </div>
+        <div>
+            <div style="font-size: 0.875rem; color: var(--secondary);">TICKET NUMBER</div>
+            <div style="font-size: 1.1rem; font-weight: 600;">{{ booking.ticket_no }}</div>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="/" class="btn" style="background: var(--secondary);">Return to Home</a>
+        <a href="/check-in?ticket_no={{ booking.ticket_no }}" class="btn">Proceed to Check-in</a>
+    </div>
+</div>
+{% endblock %}

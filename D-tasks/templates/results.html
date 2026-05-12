@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - SkyReserve{% endblock %}
+
+{% block content %}
+<h2>Flights from {{ origin }} to {{ destination }}</h2>
+<p>{{ departure_date }} | Class: {{ booking_class }}</p>
+
+{% if not routes %}
+    <div class="card">
+        <p>No flights found for this date. Try another date or cities.</p>
+        <a href="/" class="btn">Back to Search</a>
+    </div>
+{% endif %}
+
+{% for route in routes %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1rem;">
+            <div>
+                <span style="font-size: 1.25rem; font-weight: 700;">{{ route.total_price|round(2) }} RUB</span>
+                <div style="font-size: 0.875rem; color: var(--secondary);">
+                    {% if route.connections == 0 %}
+                        Direct flight
+                    {% elif route.connections == 1 %}
+                        1 connection
+                    {% else %}
+                        {{ route.connections }} connections
+                    {% endif %}
+                </div>
+            </div>
+            <form action="/book-form" method="post">
+                {% for segment in route.segments %}
+                    <input type="hidden" name="flight_ids" value="{{ segment.flight_id }}">
+                    <input type="hidden" name="fare_conditions" value="{{ segment.fare_conditions }}">
+                {% endfor %}
+                <button type="submit" class="btn">Select Flight</button>
+            </form>
+        </div>
+
+        {% for segment in route.segments %}
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: flex-start;">
+                <div style="background: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 4px; font-weight: 700; font-size: 0.75rem; min-width: 60px; text-align: center;">
+                    {{ segment.route_no }}
+                </div>
+                <div style="flex-grow: 1;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>{{ segment.departure_airport }}</strong> 
+                            <span style="color: var(--secondary); margin: 0 0.5rem;">→</span> 
+                            <strong>{{ segment.arrival_airport }}</strong>
+                        </div>
+                        <div style="font-size: 0.9rem; font-weight: 600;">{{ segment.scheduled_departure.strftime('%H:%M') }}</div>
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--secondary); margin-top: 2px;">
+                        Class: {{ segment.fare_conditions }} | Departure: {{ segment.scheduled_departure.strftime('%d %b %Y') }}
+                    </div>
+                </div>
+            </div>
+            {% if not loop.last %}
+                {% set next_segment = route.segments[loop.index] %}
+                {% set layover = next_segment.scheduled_departure - segment.scheduled_arrival %}
+                {% set hours = (layover.total_seconds() // 3600)|int %}
+                {% set minutes = ((layover.total_seconds() % 3600) // 60)|int %}
+                
+                <div style="margin: 0.25rem 0 0.25rem 2.2rem; border-left: 2px dashed #cbd5e1; height: 2.5rem; display: flex; align-items: center;">
+                    <span style="font-size: 0.75rem; color: #1e40af; background: #dbeafe; padding: 2px 8px; border-radius: 10px; margin-left: 1rem; font-weight: 600;">
+                        Layover: {{ hours }}h {{ minutes }}m
+                    </span>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endfor %}
+{% endblock %}

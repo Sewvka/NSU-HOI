@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Check-in - SkyReserve{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="margin:0">Online Check-in</h2>
+        <button type="button" class="btn" onclick="fillRandomTicket()" style="background: var(--accent);">Find Random Ticket</button>
+    </div>
+    <p>Enter your ticket number and flight ID to get your boarding pass.</p>
+    
+    {% if error %}
+        <div style="background: #fef2f2; border: 1px solid #fee2e2; color: #b91c1c; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if success %}
+        <div style="background: #f0fdf4; border: 1px solid #dcfce7; color: #15803d; padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem; text-align: center; border-left: 8px solid #15803d;">
+            <div style="font-size: 0.875rem; color: #166534; font-weight: 700; text-transform: uppercase; margin-bottom: 1rem;">Boarding Pass Issued</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <div style="font-size: 0.8rem; color: #166534;">SEAT</div>
+                    <div style="font-size: 2rem; font-weight: 800;">{{ success.seat_no }}</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.8rem; color: #166534;">BOARDING NO</div>
+                    <div style="font-size: 2rem; font-weight: 800;">#{{ success.boarding_no }}</div>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem;">Have a safe flight!</p>
+        </div>
+    {% endif %}
+
+    <form action="/do-checkin" method="post">
+        <div class="form-group">
+            <label for="ticket_no">Ticket Number</label>
+            <input type="text" name="ticket_no" id="ticket_no" value="{{ ticket_no or '' }}" placeholder="000543xxxxxxx" required>
+        </div>
+        <div class="form-group">
+            <label for="flight_id">Flight ID</label>
+            <input type="number" name="flight_id" id="flight_id" placeholder="e.g. 12345" required>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Check-in</button>
+    </form>
+</div>
+
+<script>
+    async function fillRandomTicket() {
+        const res = await fetch('/api/v1/utils/random-ticket');
+        const data = await res.json();
+        document.getElementById('ticket_no').value = data.ticket_no;
+        document.getElementById('flight_id').value = data.flight_id;
+    }
+</script>
+{% endblock %}

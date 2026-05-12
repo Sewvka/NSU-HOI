@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h1 style="margin:0">Find Your Next Adventure</h1>
+        <button type="button" class="btn" onclick="fillRandomRoute()" style="background: var(--accent);">Fill Random Route</button>
+    </div>
+    <form action="/search" method="get">
+        <div class="grid">
+            <div class="form-group">
+                <label for="origin">From (City or Airport)</label>
+                <input type="text" name="origin" id="origin" placeholder="e.g. Moscow" required>
+            </div>
+            <div class="form-group">
+                <label for="destination">To (City or Airport)</label>
+                <input type="text" name="destination" id="destination" placeholder="e.g. Kazan" required>
+            </div>
+        </div>
+        <div class="grid" style="margin-top: 1rem;">
+            <div class="form-group">
+                <label for="departure_date">Date</label>
+                <input type="date" name="departure_date" id="departure_date" required>
+            </div>
+            <div class="form-group">
+                <label for="booking_class">Class</label>
+                <select name="booking_class" id="booking_class">
+                    <option value="Economy">Economy</option>
+                    <option value="Comfort">Comfort</option>
+                    <option value="Business">Business</option>
+                </select>
+            </div>
+        </div>
+        <div style="margin-top: 2rem;">
+            <button type="submit" class="btn" style="width: 100%">Search Flights</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Popular Cities</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        {% for city in cities %}
+            <span style="background: #e2e8f0; padding: 4px 12px; border-radius: 1rem; font-size: 0.9rem;">{{ city }}</span>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    async function fillRandomRoute() {
+        const res = await fetch('/api/v1/utils/random-route');
+        const data = await res.json();
+        document.getElementById('origin').value = data.origin;
+        document.getElementById('destination').value = data.destination;
+        document.getElementById('departure_date').value = data.date;
+    }
+
+    // По умолчанию ставим завтрашнюю дату
+    const today = new Date();
+    today.setDate(today.getDate() + 1);
+    document.getElementById('departure_date').value = today.toISOString().split('T')[0];
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule - {{ airport_code }} - SkyReserve{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <a href="/airports-list" style="text-decoration: none; color: var(--secondary); font-size: 0.9rem;">← Back to Airports</a>
+    <h2 style="margin-top: 1rem;">Schedule for {{ airport_code }}</h2>
+</div>
+
+<div class="grid">
+    <!-- Outbound (Вылеты) -->
+    <div>
+        <h3 style="color: #1d4ed8; border-bottom: 2px solid #dbeafe; padding-bottom: 0.5rem;">✈ Outbound Flights</h3>
+        {% if outbound %}
+            {% for flight in outbound %}
+            <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-weight: 700; color: var(--primary);">{{ flight.flight_no }}</div>
+                    <div style="font-size: 1.1rem; font-weight: 800;">{{ flight.scheduled_time.strftime('%H:%M') }}</div>
+                </div>
+                <div style="font-size: 0.85rem; margin: 0.5rem 0;">Destination: <strong>{{ flight.point }}</strong></div>
+                <div style="font-size: 0.75rem; color: var(--secondary);">
+                    Days: 
+                    {% for day in flight.days_of_week %}
+                        {{ ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][day-1] }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--secondary);">No outbound flights scheduled.</p>
+        {% endif %}
+    </div>
+
+    <!-- Inbound (Прилеты) -->
+    <div>
+        <h3 style="color: #047857; border-bottom: 2px solid #dcfce7; padding-bottom: 0.5rem;">🛬 Inbound Flights</h3>
+        {% if inbound %}
+            {% for flight in inbound %}
+            <div class="card" style="padding: 1rem; margin-bottom: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-weight: 700; color: #059669;">{{ flight.flight_no }}</div>
+                    <div style="font-size: 1.1rem; font-weight: 800;">{{ flight.scheduled_time.strftime('%H:%M') }}</div>
+                </div>
+                <div style="font-size: 0.85rem; margin: 0.5rem 0;">Origin: <strong>{{ flight.point }}</strong></div>
+                <div style="font-size: 0.75rem; color: var(--secondary);">
+                    Days: 
+                    {% for day in flight.days_of_week %}
+                        {{ ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][day-1] }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--secondary);">No inbound flights scheduled.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
